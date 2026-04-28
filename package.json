@@ -1,0 +1,13 @@
+{
+  "name": "ecosmart-root",
+  "version": "1.0.0",
+  "description": "Root package to run EcoSmart frontend and backend simultaneously",
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd backend && .\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8080 --reload",
+    "start:frontend": "cd frontend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
